@@ -1,0 +1,213 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Revora site tokens. The same house as the app: a white canvas with cool
+  grey lines and royal blue in daylight; a warm black with brass light at
+  night. Gold is the accent in both, used sparingly.
+*/
+:root {
+  --canvas: #ffffff;
+  --canvas-deep: #f3f4f8;
+  --paper: #ffffff;
+  --ink: #0e1b38;
+  --ink-soft: #1c2f5c;
+  --muted: #54627c;
+  --faint: #9aa4b8;
+  --line: #e4e6ec;
+  --line-strong: #cdd1db;
+
+  --royal: #15275f;
+  --royal-deep: #0e1b47;
+  --royal-bright: #2a4a8f;
+  --royal-surface: linear-gradient(180deg, #1a2f70 0%, #15275f 55%, #111f4f 100%);
+  --on-royal: #f1ebdd;
+  --on-royal-muted: #a5b0d2;
+
+  --gold: #eea42c;
+  --gold-soft: #f0d08a;
+  --gold-faint: #fbf0d6;
+  --gold-text: #8f5d06;
+  --gold-glow: rgba(238, 164, 44, 0.22);
+
+  --good: #3f6b4f;
+  --good-soft: #e4ebe2;
+  --warn: #c98a1c;
+  --bad: #9b3b2e;
+  --bad-soft: #f3e3dc;
+  --action: #2a4a8f;
+  --action-soft: #e6ebf5;
+
+  --shadow: 0 30px 80px -40px rgba(14, 27, 56, 0.35);
+  --font-body: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+}
+
+.dark {
+  --canvas: #0a0a0c;
+  --canvas-deep: #141418;
+  --paper: #101013;
+  --ink: #ede7da;
+  --ink-soft: #d7d0c0;
+  --muted: #a8a295;
+  --faint: #6d685d;
+  --line: #26221b;
+  --line-strong: #3d3528;
+
+  --royal: #152650;
+  --royal-deep: #0c1430;
+  --royal-bright: #3b5fb3;
+  --royal-surface: linear-gradient(180deg, #1b2f66 0%, #152650 55%, #0f1c40 100%);
+  --on-royal: #f1ebdd;
+  --on-royal-muted: #a5b0d2;
+
+  --gold-faint: #261d0b;
+  --gold-text: #f0c56a;
+  --gold-glow: rgba(238, 164, 44, 0.18);
+
+  --good: #8fbf9c;
+  --good-soft: #15241a;
+  --warn: #e0b35a;
+  --bad: #d98474;
+  --bad-soft: #351b17;
+  --action: #7f9ce0;
+  --action-soft: #151d33;
+
+  --shadow: 0 30px 80px -40px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+/* Arabic: a humanist sans for reading and a classical naskh for titles. */
+html[dir="rtl"] {
+  --font-body: var(--font-plex-arabic), var(--font-inter), sans-serif;
+  --font-display: var(--font-amiri), var(--font-cormorant), serif;
+}
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-canvas-deep: var(--canvas-deep);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-royal: var(--royal);
+  --color-royal-deep: var(--royal-deep);
+  --color-royal-bright: var(--royal-bright);
+  --color-on-royal: var(--on-royal);
+  --color-on-royal-muted: var(--on-royal-muted);
+  --color-gold: var(--gold);
+  --color-gold-soft: var(--gold-soft);
+  --color-gold-faint: var(--gold-faint);
+  --color-gold-text: var(--gold-text);
+  --color-good: var(--good);
+  --color-good-soft: var(--good-soft);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-bad-soft: var(--bad-soft);
+  --color-action: var(--action);
+  --color-action-soft: var(--action-soft);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+  --font-mono: var(--font-mono-stack), ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: var(--gold-soft);
+  color: #0e1b38;
+}
+
+/* Section eyebrow: the one place tracked uppercase is used. */
+.eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--gold-text);
+}
+html[dir="rtl"] .eyebrow {
+  letter-spacing: 0;
+  font-size: 0.85rem;
+}
+
+/* Display type: serif, tight, balanced. */
+.display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+html[dir="rtl"] .display {
+  letter-spacing: 0;
+  line-height: 1.35;
+}
+
+/* A hairline gold rule used under titles. */
+.rule {
+  width: 56px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+  border-radius: 2px;
+}
+
+/* Royal surface: the deep panel. */
+.royal {
+  background: var(--royal-surface);
+  color: var(--on-royal);
+}
+
+/* Lit card: paper with a brass edge in the dark, a soft grey edge by day. */
+.lit {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.6) inset, 0 20px 50px -36px rgba(14, 27, 56, 0.35);
+}
+.dark .lit {
+  border-color: var(--line-strong);
+  box-shadow: 0 1px 0 rgba(238, 164, 44, 0.12) inset, 0 20px 50px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* Gold text with a faint glow for the single word we want to lift. */
+.gilt {
+  color: var(--gold-text);
+}
+.dark .gilt {
+  text-shadow: 0 0 24px var(--gold-glow);
+}
+
+/* Tabular numbers everywhere figures appear. */
+.tabular {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Hide scrollbars inside the demo frame without disabling scroll. */
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
