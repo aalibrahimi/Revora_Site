@@ -7,6 +7,7 @@ import { getDictionary } from "@/i18n";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import "../globals.css";
+import Script from "next/script";
 
 /** Runs before first paint so the chosen theme never flashes. */
 const themeScript = `(function(){try{var s=localStorage.getItem('revora-site-theme');var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;
@@ -61,9 +62,27 @@ export default async function LocaleLayout({
       className={`${inter.variable} ${cormorant.variable} ${plexArabic.variable} ${amiri.variable}`}
     >
       <head>
+        <Script
+          strategy="beforeInteractive"
+          async
+          src="https://www.googletagmanager.com/gtm.js?id=GTM-WRDJJLDN"
+        />
+        <Script id="ga-script">
+          {`window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());`}
+        </Script>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff" />
-        <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0a0a0c" />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: light)"
+          content="#ffffff"
+        />
+        <meta
+          name="theme-color"
+          media="(prefers-color-scheme: dark)"
+          content="#0a0a0c"
+        />
       </head>
       <body className="min-h-dvh bg-canvas text-ink antialiased">
         <MotionConfig reducedMotion="user">
