@@ -9,6 +9,22 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  rewrites: () => {
+    return {
+      beforeFiles: [
+        {
+          source: "/src/analytics/gtm.js",
+          destination: "https://www.googletagmanager.com/gtm.js?id=GTM-WRDJJLDN",
+        },
+      ],
+      afterFiles: [
+        {
+          source: "/src/analytics/gtm.js",
+          destination: "https://www.googletagmanager.com/gtm.js?id=GTM-WRDJJLDN",
+        },
+      ],
+    };
+  },
 };
 
 export default nextConfig;

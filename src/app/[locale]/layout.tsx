@@ -65,7 +65,7 @@ export default async function LocaleLayout({
         <Script
           strategy="beforeInteractive"
           async
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-WRDJJLDN"
+          src="src/analytics/gtm.js"
         />
         <Script id="ga-script">
           {`window.dataLayer = window.dataLayer || [];
